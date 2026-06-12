@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RadicShine Detailing - Premium Autókozmetika</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- ÚJ, FIGYELEMFELKELTŐ DIZÁJN ÉS SZÍNEK --- */
+        :root {
+            --hatter-szin: #0b0f19; /* Mély, prémium sötétkék */
+            --elsodleges-szin: #39ff14; /* Neon / Lime zöld élénk kiemelés */
+            --masodlagos-szin: #00d2ff; /* Kiegészítő neon kék a prémium hatásért */
+            --szoveg-szin: #ffffff; 
+            --szoveg-halvany: #94a3b8; 
+            --kartya-hatter: #161f31; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden; /* Megakadályozza az oldalsó kilógást és görgetést */
+            background-color: var(--hatter-szin);
+            background: linear-gradient(135deg, #0b0f19 0%, #161f33 100%);
+            color: var(--szoveg-szin);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- FEJLÉC JAVÍTÁSA (Biztosan látszódni fog legfelül) --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #060910; /* Sötétebb háttér, hogy elüssön */
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 9999; /* Legfelső réteg, semmi nem takarhatja el */
+            border-bottom: 1px solid rgba(57, 255, 20, 0.15); /* Halvány neon zöld csík */
+            transform: translateZ(0); 
+        }
+
+        /* --- LOGO JAVÍTÁSA (A szerkesztő figyelmeztetése nélkül, teljes kompatibilitás) --- */
+        .logo {
+            font-family: 'Orbitron', sans-serif; 
+            font-size: 26px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            background: linear-gradient(45deg, var(--elsodleges-szin), var(--masodlagos-szin));
+            
+            /* Mindkét verzió a tökéletes böngészős támogatásért */
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            filter: drop-shadow(0 0 8px rgba(57, 255, 20, 0.6))
+                    drop-shadow(0 0 20px rgba(0, 210, 255, 0.3));
+            transition: filter 0.3s ease, transform 0.3s ease;
+            transform: translateZ(0);
+        }
+
+        .logo:hover {
+            transform: scale(1.03) translateZ(0);
+            filter: drop-shadow(0 0 12px rgba(57, 255, 20, 0.9))
+                    drop-shadow(0 0 25px rgba(0, 210, 255, 0.5));
+        }
+
+        nav a {
+            color: var(--szoveg-szin);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--elsodleges-szin);
+            text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+        }
+
+        /* --- HERO SZEKCIÓ JAVÍTÁSA (Lentebb tolva a tartalom a fix menü alól) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+            text-align: center;
+            
+            /* Megnövelt felső padding (180px), így a menü nem takarja ki a címet és a hátteret */
+            padding: 180px 20px 80px 20px; 
+            
+            /* Sötétített fedőréteg és a háttérkép felső pozicionálása */
+            background: linear-gradient(rgba(11, 15, 25, 0.85), rgba(11, 15, 25, 0.96)), 
+                        url('hatter.png') no-repeat center top/cover;
+            background-attachment: scroll;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 900px;
+            width: 100%;
+            margin-bottom: 50px; 
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--elsodleges-szin);
+            text-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #e2e8f0;
+            max-width: 750px;
+            margin-bottom: 35px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.6);
+            font-weight: 400;
+        }
+
+        .service-type-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            width: 100%;
+            max-width: 750px;
+            margin-bottom: 40px;
+        }
+
+        .service-type-card {
+            background: rgba(22, 31, 49, 0.7);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 16px;
+            padding: 25px 20px;
+            text-align: left;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .service-type-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--masodlagos-szin);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .service-type-card.mobile-card {
+            border-color: rgba(57, 255, 20, 0.2);
+        }
+
+        .service-type-card.mobile-card:hover {
+            border-color: var(--elsodleges-szin);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.2);
+        }
+
+        .service-type-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .service-type-header svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .service-type-card h2 {
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 0;
+            color: #fff;
+        }
+
+        .service-type-card p {
+            font-size: 14px;
+            color: var(--szoveg-halvany);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            transform: translateZ(0);
+        }
+
+        .btn-green {
+            background: linear-gradient(45deg, var(--elsodleges-szin), #00ff66);
+            color: #000000; 
+            box-shadow: 0 4px 15px rgba(57, 255, 20, 0.3);
+        }
+
+        .btn-green:hover {
+            transform: translateY(-2px) translateZ(0);
+            box-shadow: 0 10px 25px rgba(57, 255, 20, 0.6);
+        }
+
+        .btn-outline {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: #ffffff;
+            border: 1px solid rgba(57, 255, 20, 0.3);
+        }
+
+        .btn-outline:hover {
+            transform: translateY(-2px) translateZ(0);
+            background-color: rgba(57, 255, 20, 0.1);
+            border-color: var(--elsodleges-szin);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 1140px;
+        }
+
+        .feature-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            transform: translateZ(0);
+        }
+
+        .feature-badge:hover {
+            transform: translateY(-4px) translateZ(0);
+            border-color: var(--elsodleges-szin);
+            box-shadow: 0 10px 20px rgba(57, 255, 20, 0.05);
+        }
+
+        .feature-badge svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--elsodleges-szin);
+        }
+
+        .feature-badge span {
+            font-size: 15px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+
+        section {
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 38px;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--elsodleges-szin), var(--masodlagos-szin));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .price-card {
+            background: var(--kartya-hatter);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 45px 40px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transform: translateZ(0);
+        }
+
+        .price-card:hover {
+            transform: translateY(-8px) translateZ(0);
+            border-color: var(--elsodleges-szin);
+            box-shadow: 0 15px 35px rgba(57, 255, 20, 0.15);
+        }
+
+        .price-header h3 {
+            font-size: 26px;
+            margin-bottom: 5px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .price-location-badge {
+            display: inline-block;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--masodlagos-szin);
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .price-tag {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--elsodleges-szin);
+            margin-bottom: 30px;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 35px;
+        }
+
+        .price-features li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            color: #e2e8f0;
+            font-size: 16px;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--elsodleges-szin);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .gallery-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px; 
+        }
+
+        .gallery-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            gap: 25px; 
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            height: 340px;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: border-color 0.3s, transform 0.3s;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--elsodleges-szin);
+            transform: scale(1.02) translateZ(0);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 6px;
+            z-index: 10;
+        }
+
+        .badge-before { background-color: #ef4444; color: #ffffff; }
+        .badge-after { background-color: var(--elsodleges-szin); color: #000000; }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(5, 7, 12, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-img {
+            max-width: 85%;
+            max-height: 85%;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transform: scale(0.9);
+            transition: transform 0.2s ease;
+        }
+
+        .lightbox.active .lightbox-img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .cta-section {
+            background: #161f33;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            text-align: center;
+            border-radius: 24px;
+            padding: 60px;
+            margin-top: 40px;
+        }
+
+        footer {
+            background-color: #060910;
+            padding: 35px;
+            text-align: center;
+            color: var(--szoveg-halvany);
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- MOBILOS NÉZET FRISSÍTÉSE --- */
+        @media (max-width: 768px) {
+            header { 
+                padding: 15px 20px; 
+                flex-direction: column; 
+                gap: 12px; 
+                position: fixed; /* Mobilon is fixen fentről tartja */
+            }
+            .logo { font-size: 22px; } 
+            nav a { margin: 0 8px; font-size: 14px; }
+            
+            .hero { 
+                min-height: auto; 
+                padding: 160px 15px 50px 15px; /* Mobilon is elegendő helyet hagy a menünek */
+            }
+            .hero-content {
+                margin-bottom: 35px;
+            }
+            .hero h1 { font-size: 34px; }
+            .hero p { font-size: 16px; margin-bottom: 25px; }
+            .service-type-container { 
+                grid-template-columns: 1fr; 
+                gap: 15px; 
+                margin-bottom: 30px; 
+                width: 100%;
+                max-width: 100%;
+            }
+            .btn { width: 100%; }
+            .hero-features { 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 12px; 
+                width: 100%;
+            }
+            section { padding: 60px 20px; }
+            .gallery-row { grid-template-columns: 1fr 1fr; gap: 10px; } 
+            .gallery-item { height: 160px; } 
+            .badge { top: 8px; left: 8px; padding: 4px 8px; font-size: 10px; }
+            .cta-section { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" id="logoClick">RadicShine Detailing</div>
+        <nav>
+            <a href="#kezdolap">Kezdőlap</a>
+            <a href="#arak">Árlista</a>
+            <a href="#galeria">Galéria</a>
+            <a href="#kapcsolat">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero" id="kezdolap">
+        <div class="hero-content">
+            <h1>Ragyogó autó. <br><span>Minden út egy új élmény.</span></h1>
+            <p>Prémium autóápolás és belső tisztítás rugalmasan, az Ön igényeire szabva.</p>
+            
+            <div class="service-type-container">
+                <div class="service-type-card">
+                    <div class="service-type-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--masodlagos-szin)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                        <h2>Stúdió Ápolás</h2>
+                    </div>
+                    <p>Hozza el hozzánk autóját professzionálisan felszerelt telephelyünkre a maximális precizitásért.</p>
+                </div>
+                <div class="service-type-card mobile-card">
+                    <div class="service-type-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="var(--elsodleges-szin)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                        <h2>Mobil Autókozmetika</h2>
+                    </div>
+                    <p>Házhoz megyünk! Elvégezzük a tisztítást az Ön otthonában vagy munkahelyén, hogy időt spóroljon.</p>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#kapcsolat" class="btn btn-green">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    Időpont foglalása
+                </a>
+                <a href="#arak" class="btn btn-outline">Szolgáltatások &darr;</a>
+            </div>
+        </div>
+        
+        <div class="hero-features">
+            <div class="feature-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <span>Gyors munkavégzés</span>
+            </div>
+            <div class="feature-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                <span>Prémium vegyszerek</span>
+            </div>
+            <div class="feature-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>Extra részletesség</span>
+            </div>
+            <div class="feature-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Mobil szolgáltatás</span>
+            </div>
+        </div>
+    </div>
+
+    <section id="arak">
+        <h2>Szolgáltatásaink & Árak</h2>
+        <div class="price-grid">
+            
+            <div class="price-card">
+                <div class="price-header">
+                    <h3>1. Alap Belső Tisztítás</h3>
+                    <div class="price-location-badge">Telephelyen vagy Mobilan is kérhető</div>
+                    <div class="price-tag">10.000 Ft</div>
+                    <ul class="price-features">
+                        <li>Alapos és precíz porszívózás</li>
+                        <li>Padlókárpit professzionális vegyszeres és tornadoros tisztítása</li>
+                        <li>Műanyag elemek mélytisztítása és prémium ápolása</li>
+                        <li>Kristálytiszta ablaktisztítás</li>
+                    </ul>
+                </div>
+                <a href="#kapcsolat" class="btn btn-green" style="text-align: center;">Megrendelem</a>
+            </div>
+
+            <div class="price-card">
+                <div class="price-header">
+                    <h3>2. Kárpittisztítás</h3>
+                    <div class="price-location-badge">Telephelyen vagy Mobilan is kérhető</div>
+                    <div class="price-tag">15.000 Ft</div>
+                    <ul class="price-features">
+                        <li>Mélytisztítás nagyteljesítményű géppel</li>
+                        <li>Makacs foltok professzionális eltávolítása</li>
+                        <li>Magas hőmérsékletű gőzzel való fertőtlenítés</li>
+                        <li>Baktériumok, atkák és szagok semlegesítése</li>
+                    </ul>
+                </div>
+                <a href="#kapcsolat" class="btn btn-green" style="text-align: center;">Megrendelem</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="galeria">
+        <h2>Galéria</h2>
+        <div class="gallery-container">
+            
+            <div class="gallery-row">
+                <div class="gallery-item">
+                    <span class="badge badge-before">Előtte</span>
+                    <img src="e1.jpeg" alt="RadicShine belső tisztítás - Előtte">
+                </div>
+                <div class="gallery-item">
+                    <span class="badge badge-after">Utána</span>
+                    <img src="u1.jpeg" alt="Gőzöléses fertőtlenítés - Utána">
+                </div>
+            </div>
+
+            <div class="gallery-row">
+                <div class="gallery-item">
+                    <span class="badge badge-before">Előtte</span>
+                    <img src="e2.jpeg" alt="Műszerfal ápolás - Előtte">
+                </div>
+                <div class="gallery-item">
+                    <span class="badge badge-after">Utána</span>
+                    <img src="u2.jpeg" alt="Kárpittisztítás folyamata - Utána">
+                </div>
+            </div>
+
+            <div class="gallery-row">
+                <div class="gallery-item">
+                    <span class="badge badge-before">Előtte</span>
+                    <img src="e3.jpeg" alt="Autókozmetika - Előtte">
+                </div>
+                <div class="gallery-item">
+                    <span class="badge badge-after">Utána</span>
+                    <img src="u3.jpeg" alt="Autókozmetika - Utána">
+                </div>
+            </div>
+
+            <div class="gallery-row">
+                <div class="gallery-item">
+                    <span class="badge badge-before">Előtte</span>
+                    <img src="e4.jpeg" alt="Autókozmetika - Előtte">
+                </div>
+                <div class="gallery-item">
+                    <span class="badge badge-after">Utána</span>
+                    <img src="u4.jpeg" alt="Autókozmetika - Utána">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="lightbox" id="lightboxModal">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img src="" alt="Nagyított kép" class="lightbox-img" id="lightboxImg">
+    </div>
+
+    <section id="kapcsolat">
+        <div class="cta-section">
+            <h3>Ragyogóvá tesszük az autóját!</h3>
+            <p style="color: var(--szoveg-halvany); margin-bottom: 25px;">Akár a stúdiónkba hozná, akár házhoz rendelné a tisztítást: keressen minket bizalommal!</p>
+            <p style="font-size: 28px; font-weight: bold; color: var(--elsodleges-szin); margin-bottom: 25px; letter-spacing: 1px; text-shadow: 0 0 10px rgba(57, 255, 20, 0.2);">📞 +36 30 291 0867</p>
+            <a href="tel:+36302910867" class="btn btn-green">Azonnali hívás</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 RadicShine Detailing - Minden jog fenntartva.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        document.getElementById('logoClick').addEventListener('click', () => {
+            document.querySelector('#kezdolap').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // JAVÍTOTT Lightbox kód (Figyeli az egész galéria elemet a badge-dzsel együtt)
+        const lightbox = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const closeBtn = document.getElementById('lightboxClose');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                lightbox.classList.add('active');
+                lightboxImg.src = img.src;
+            });
+        });
+
+        // Biztos bezárás mobilon és gépen is
+        const closeLightbox = () => {
+            lightbox.classList.remove('active');
+        };
+
+        closeBtn.addEventListener('click', closeLightbox);
+        closeBtn.addEventListener('touchstart', closeLightbox);
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target !== lightboxImg && e.target !== closeBtn) {
+                closeLightbox();
+            }
+        });
+        lightbox.addEventListener('touchstart', (e) => {
+            if (e.target !== lightboxImg && e.target !== closeBtn) {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
